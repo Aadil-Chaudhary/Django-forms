@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  
+    <title>Home Page</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  </head>
+
+
+
+  <style>
+
+/* 
+    .stdform{
+        width: 300px;
+        background-color: rgb(185, 185, 243);
+        display: flex;
+        padding: 20px;
+        align-items: center;
+    }
+
+    
+form {
+  width: 90%;
+}
+
+
+form input {
+  width: 100%;
+  padding: 10px;
+  margin: 16px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+
+form input:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+
+form button {
+  width: 100%;
+  padding: 10px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+
+form button:hover {
+  background: #43a047;
+}
+
+
+    .close {
+      float: right;
+      font-size: 22px;
+      cursor: pointer;
+      margin-bottom: 5px;
+  }
+
+
+    table {
+      border: 1px solid black;
+      border-collapse: collapse;
+      margin-top: 50px;
+  }
+
+    th, td {
+      border: 1px solid black;
+      padding: 8px;
+  }
+
+
+    #studentForm {
+            display: none;
+            margin-top: 20px;
+        } */
+
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #c0c9f0 0%, #e09dd7 100%);
+    min-height: 100vh;
+    padding: 40px 20px;
+    color: #333;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    font-size: 42px;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-weight: 700;
+}
+
+body > button {
+    display: block;
+    margin: 0 auto 30px;
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(17, 153, 142, 0.4);
+    transition: all 0.3s ease;
+}
+
+body > button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(17, 153, 142, 0.5);
+}
+
+.stdform {
+    width: 400px;
+    max-width: 90%;
+    background: white;
+    display: none;
+    padding: 35px;
+    margin: 0 auto 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    transition: all 0.3s ease;
+}
+
+.close:hover {
+    color: #e74c3c;
+    transform: rotate(90deg);
+}
+
+form {
+    width: 100%;
+}
+
+form input {
+    width: 100%;
+    padding: 14px 16px;
+    margin: 12px 0;
+    border: 2px solid #e0e6ed;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+}
+
+form button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.5);
+}
+
+table {
+    width: 95%;
+    max-width: 1200px;
+    margin: 50px auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+th {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 18px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #e0e6ed;
+    font-size: 14px;
+    color: #4a5568;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover {
+    background: #f7fafc;
+}
+
+td button {
+    padding: 8px 18px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+td a:first-child button {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+}
+
+td a:first-child button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(79, 172, 254, 0.4);
+}
+
+td a:last-child button {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(250, 112, 154, 0.3);
+}
+
+td a:last-child button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(250, 112, 154, 0.4);
+}
+
+#studentForm {
+    display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 32px;
+    }
+
+    table {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 12px 10px;
+    }
+
+    td button {
+        padding: 6px 12px;
+        font-size: 12px;
+        margin: 4px 4px 4px 0;
+    }
+
+    .stdform {
+        padding: 25px;
+    }
+}
+
+
+  </style>
+  <body>
+    <h1>Home Page</h1>
+
+
+    <!-- Add Student Button -->
+    <button onclick="openForm()">➕ Add Student</button>
+
+<div id="studentForm" class="stdform">
+     <i class="fa-solid fa-xmark close" onclick="closeForm()"></i>
+
+      <form method="post">
+    {% csrf_token %}
+
+        <input type="text" name="first_name" placeholder="First Name">
+        <input type="text" name="last_name" placeholder="Last Name">
+        <input type="email" name="email" placeholder="Email">
+        <input type="date" name="dob">
+        <input type="number" name="age" placeholder="Age">
+
+
+    <button type="submit">Save Student</button>
+</form>
+</div>
+
+
+
+<table>
+  <tr>
+  
+      <th>First Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>DOB</th>
+        <th>Age</th>
+  </tr>
+
+  {% for student in students %}
+    <tr>
+        <td>{{ student.first_name }}</td>
+        <td>{{ student.last_name }}</td>
+        <td>{{ student.email }}</td>
+        <td>{{ student.dob }}</td>
+        <td>{{ student.age }}</td>
+        <td>
+          <a href="{% url 'update_student' student.id %}">
+            <button>Update</button>
+          </a>
+          <a href="{% url 'delete_student' student.id %}">
+            <button>Delete</button>
+          </a>
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    
+</table>
+
+
+
+
+
+
+
+    <script>
+        function openForm() {
+            document.getElementById("studentForm").style.display = "block";
+        }
+
+
+        function closeForm() {
+            document.getElementById("studentForm").style.display = "none";
+        }
+
+    </script>
+    
+</body>
+</html>

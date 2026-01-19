@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body{
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(135deg, #a2e4e4 0%, #a383a3 100%);
+        }
+
+        .container{
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            /* display: flex; */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            width: 600px;
+            margin: 70px 0;
+            border-radius: 20px;
+        }
+
+        .form-wrapper {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 45px;
+            max-width: 500px;
+            width: 100%;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            color: #1a202c;
+            text-align: center;
+            margin-bottom: 35px;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            color: #4a5568;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            background: #f7fafc;
+            color: #2d3748;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        input:hover {
+            border-color: #cbd5e0;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.5);
+        }
+
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .form-wrapper {
+                padding: 30px 25px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            input {
+                padding: 12px 14px;
+                font-size: 15px;
+            }
+
+            button {
+                padding: 14px;
+                font-size: 15px;
+            }
+        }
+    </style>
+
+         
+</head>
+<body>
+
+    <div class="container">
+    <h2>Update Student</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label> First Name</label>
+        <input type="text" name="first_name" value="{{ student.first_name }}"> <br><br>
+        <label> Last Name</label>
+        <input type="text" name="last_name" value="{{ student.last_name }}"> <br><br>
+        <label> E-mail</label>
+        <input type="email" name="email" value="{{ student.email }}"> <br><br>
+        <label> Date of Birth</label>
+        <input type="date" name="dob" value="{{ student.dob|date:'Y-m-d' }}">  <br><br>
+        <label> Age</label>
+        <input type="number" name="age" value="{{ student.age }}">  <br><br>
+        <button type="submit"> Update </button>
+    </form>
+
+    </div>
+
+</body>
+</html>
